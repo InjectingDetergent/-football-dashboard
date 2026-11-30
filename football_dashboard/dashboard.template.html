@@ -69,6 +69,11 @@
   .club button { text-align: left; padding: 3px 1px; border: 0; background: transparent; color: var(--ink); font-weight: 700; }
   .club button:hover, .club button[aria-pressed="true"] { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
   .pts { font-weight: 800; }
+  .position-key { display: flex; flex-wrap: wrap; gap: 7px 16px; padding: 12px 16px 0; font-size: 12px; color: var(--muted); }
+  .position-key span { display: inline-flex; align-items: center; gap: 6px; }
+  .position-key i { width: 10px; height: 10px; border-radius: 2px; background: var(--zone-colour); }
+  #table-body .position-band td { border-top: 3px solid #637568; }
+  #table-body .position-zone td:first-child { border-left: 4px solid var(--zone-colour); font-weight: 750; }
   .ppg-low { color: #a52d25; font-weight: 750; }
   .ppg-high { color: #12664a; font-weight: 750; }
   .form { display: inline-flex; gap: 2px; }
@@ -187,6 +192,7 @@
           <tbody id="table-body"></tbody>
         </table>
       </div>
+      <div class="position-key" id="position-key" aria-label="League position groups"></div>
       <p class="note legend">Form shows the last five, oldest to newest. Sort Form by points per game in the selected window. Goal columns show hits out of matches played in that window.</p>
       <p class="note legend" id="points-adjustments" hidden></p>
     </section>
@@ -365,7 +371,24 @@ function badge(result) {
   return `<span class="badge ${result}" aria-label="${label}" title="${label}">${result}</span>`;
 }
 
+function leaguePositionGroups(slug, count) {
+  const relegated = {"premier-league": 3, championship: 3, "league-one": 4, "league-two": 2}[slug];
+  const upper = slug === "premier-league" ? [
+    {from: 1, to: 4, label: "Champions League", colour: "#2b66b0"},
+    {from: 5, to: 5, label: "Europa League", colour: "#ad731c"},
+  ] : [
+    {from: 1, to: slug === "league-two" ? 3 : 2, label: "Automatic promotion", colour: "#17704b"},
+    {from: slug === "league-two" ? 4 : 3, to: slug === "championship" ? 8 : slug === "league-one" ? 6 : 7,
+      label: "Play-offs", colour: "#2b66b0"},
+  ];
+  return [...upper, {from: count - relegated + 1, to: count, label: "Relegation", colour: "#b23b35"}];
+}
+
 function renderRows() {
+  const groups = leaguePositionGroups(league, tableRows.length);
+  const boundaries = new Set(groups.flatMap(group => [group.from, group.to + 1]).filter(rank => rank > 1 && rank <= tableRows.length));
+  byId("position-key").innerHTML = groups.map(group =>
+    `<span style="--zone-colour:${group.colour}"><i aria-hidden="true"></i>${group.label} (${group.from === group.to ? group.from : group.from + "–" + group.to})</span>`).join("");
   for (const button of document.querySelectorAll("[data-sort]")) {
     const active = button.dataset.sort === sort;
     if (active) button.parentElement.setAttribute("aria-sort", sort === "rank" ? "ascending" : "descending");
@@ -376,7 +399,10 @@ function renderRows() {
   byId("table-body").innerHTML = tableRows.map(row => {
     const active = row.name === selected;
     const chips = row.recent.slice(-5).map(result => badge(result.result)).join("");
-    return `<tr class="${active ? "active" : ""}"><td>${row.rank}</td>
+    const group = groups.find(group => row.rank >= group.from && row.rank <= group.to);
+    const band = sort === "rank" && boundaries.has(row.rank);
+    return `<tr class="${active ? "active " : ""}${group ? "position-zone " : ""}${band ? "position-band" : ""}"
+      ${group ? `style="--zone-colour:${group.colour}"` : ""}><td title="${group ? escape(group.label) : "League position"}" aria-label="Position ${row.rank}${group ? ", " + escape(group.label) : ""}">${row.rank}</td>
       <td class="club"><button type="button" data-club="${escape(row.name)}" aria-pressed="${active}">${escape(row.name)}</button></td>
       <td>${row.P}</td><td>${row.W}</td><td>${row.D}</td><td>${row.L}</td>
       <td>${row.GF}</td><td>${row.GA}</td><td>${row.gd > 0 ? "+" : ""}${row.gd}</td>
