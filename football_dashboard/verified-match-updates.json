@@ -2,6 +2,38 @@
   {
     "league": "championship",
     "season": "2026-27",
+    "verified_on": "2026-12-10",
+    "source": "https://www.footballwebpages.co.uk/championship/fixtures-results",
+    "matches": [
+      ["2026-12-08","20:00","Birmingham","Watford",3,3,"Played"],
+      ["2026-12-08","19:45","Blackburn","Norwich",2,2,"Played"],
+      ["2026-12-08","19:45","Millwall","Sheffield United",2,2,"Played"],
+      ["2026-12-08","19:45","QPR","Wolves",0,1,"Played"],
+      ["2026-12-08","19:45","Swansea","Bolton",1,2,"Played"],
+      ["2026-12-08","19:45","West Brom","Cardiff",1,1,"Played"],
+      ["2026-12-08","20:00","West Ham","Middlesbrough",0,2,"Played"],
+      ["2026-12-08","19:45","Wrexham","Charlton",2,0,"Played"],
+      ["2026-12-09","19:45","Derby","Bristol City",3,0,"Played"],
+      ["2026-12-09","19:45","Lincoln","Stoke City",2,0,"Played"],
+      ["2026-12-09","19:45","Preston","Portsmouth",0,1,"Played"],
+      ["2026-12-09","20:00","Southampton","Burnley",1,1,"Played"],
+      ["2026-12-11","20:00","Bolton","Wrexham",null,null,"To be played"],
+      ["2026-12-12","15:00","Blackburn","Derby",null,null,"To be played"],
+      ["2026-12-12","15:00","Cardiff","Southampton",null,null,"To be played"],
+      ["2026-12-12","15:00","Charlton","Swansea",null,null,"To be played"],
+      ["2026-12-12","15:00","Portsmouth","Birmingham",null,null,"To be played"],
+      ["2026-12-12","12:30","Preston","Middlesbrough",null,null,"To be played"],
+      ["2026-12-12","12:30","QPR","Watford",null,null,"To be played"],
+      ["2026-12-12","15:00","Sheffield United","Burnley",null,null,"To be played"],
+      ["2026-12-12","12:30","Stoke City","West Brom",null,null,"To be played"],
+      ["2026-12-12","15:00","West Ham","Bristol City",null,null,"To be played"],
+      ["2026-12-12","15:00","Wolves","Millwall",null,null,"To be played"],
+      ["2026-12-13","14:00","Lincoln","Norwich",null,null,"To be played"]
+    ]
+  },
+  {
+    "league": "championship",
+    "season": "2026-27",
     "verified_on": "2026-11-26",
     "source": "https://www.footballwebpages.co.uk/championship/fixtures-results",
     "matches": [
