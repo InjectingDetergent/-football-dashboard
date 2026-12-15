@@ -152,7 +152,8 @@ def build(downloaded=None):
                 def add_result(row):
                     if row["Div"] != division:
                         raise ValueError(f"expected division {division}, got {row['Div']}")
-                    add(slug, season, result(row), path)
+                    match = result(row)
+                    add(slug, baseline_season(match[0]), match, path)
 
                 load(path, add_result)
 
